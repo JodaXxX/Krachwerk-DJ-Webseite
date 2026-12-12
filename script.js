@@ -1,4 +1,5 @@
 const reveals = document.querySelectorAll(".reveal");
+document.documentElement.classList.add("motion-ready");
 
 const themeToggle = document.querySelector(".theme-toggle");
 const themeLabel = themeToggle?.querySelector(".theme-toggle-label");
@@ -22,17 +23,18 @@ themeToggle?.addEventListener("click", () => {
 
 const observer = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
-    if (entry.isIntersecting) entry.target.classList.add("visible");
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
   });
-}, { threshold: 0.12 });
+}, { threshold: 0.18, rootMargin: "0px 0px -8% 0px" });
 
 reveals.forEach((element) => observer.observe(element));
 
 document.querySelectorAll(".knob").forEach((knob) => {
   knob.addEventListener("click", () => {
-    knob.animate(
-      [{ transform: "rotate(0deg)" }, { transform: "rotate(270deg)" }],
-      { duration: 450, easing: "cubic-bezier(.2,.8,.2,1)" }
-    );
+    const adjusted = knob.classList.toggle("adjusted");
+    knob.setAttribute("aria-pressed", String(adjusted));
   });
 });

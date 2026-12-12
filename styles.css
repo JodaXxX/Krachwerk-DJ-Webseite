@@ -541,7 +541,7 @@ body.light-mode .button-primary { background:var(--ink); }
   width:100%;
   max-width:100%;
   height:auto;
-  filter:brightness(.9);
+  filter:saturate(1.35) brightness(.96);
 }
 .download-image-button:disabled { opacity:1; }
 

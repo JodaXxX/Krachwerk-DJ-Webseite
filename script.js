@@ -38,3 +38,14 @@ document.querySelectorAll(".knob").forEach((knob) => {
     knob.setAttribute("aria-pressed", String(adjusted));
   });
 });
+
+document.querySelectorAll(".platter").forEach((platter, index) => {
+  platter.addEventListener("click", () => {
+    const isPlaying = platter.getAttribute("aria-pressed") === "true";
+    platter.setAttribute("aria-pressed", String(!isPlaying));
+    platter.setAttribute(
+      "aria-label",
+      `${index === 0 ? "Linken" : "Rechten"} Plattenteller ${isPlaying ? "abspielen" : "pausieren"}`
+    );
+  });
+});

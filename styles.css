@@ -536,7 +536,13 @@ body.light-mode .button-primary { background:var(--ink); }
   background:transparent;
   cursor:not-allowed;
 }
-.download-image-button img { display:block; width:100%; max-width:100%; height:auto; }
+.download-image-button img {
+  display:block;
+  width:100%;
+  max-width:100%;
+  height:auto;
+  filter:brightness(.9);
+}
 .download-image-button:disabled { opacity:1; }
 
 footer {

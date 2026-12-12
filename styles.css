@@ -511,28 +511,31 @@ body.light-mode .button-primary { background:var(--ink); }
 .download-copy h2 { color:#111210; }
 .download-copy h2 em { color:#f1efdf; }
 .download-card {
-  background:#111210;
-  color:white;
-  padding:24px;
+  min-width:0;
+  background:transparent;
+  color:#111210;
+  padding:0;
   display:flex;
   flex-direction:column;
-  gap:38px;
-  transform:rotate(2deg);
-  box-shadow:12px 12px 0 rgba(17,18,16,.18);
+  gap:12px;
+}
+.download-card div > span {
+  color:rgba(17,18,16,.72);
+  font:500 10px "DM Mono", monospace;
 }
 .download-card div { display:flex; flex-direction:column; gap:8px; }
-.download-card span { font:500 9px "DM Mono"; color:#aeb0a5; text-transform:uppercase; }
-.download-card strong { font-size:18px; }
+.download-card strong { color:#111210; font-size:18px; }
 .download-image-button {
   display:block;
   width:100%;
+  min-width:0;
   padding:0;
   border:0;
   background:transparent;
   cursor:not-allowed;
 }
-.download-image-button img { display:block; width:100%; height:auto; }
-.download-image-button:disabled { opacity:.9; }
+.download-image-button img { display:block; width:100%; max-width:100%; height:auto; }
+.download-image-button:disabled { opacity:1; }
 
 footer {
   height:110px;
@@ -545,7 +548,6 @@ footer {
 }
 footer p { font:500 10px "DM Mono"; color:#8d8f86; }
 footer .brand { color:#fff; }
-body.light-mode .download-card { background:#111210; }
 
 .reveal { opacity:1; transform:none; }
 .motion-ready .reveal {
@@ -569,8 +571,8 @@ body.light-mode .download-card { background:#111210; }
 .motion-ready .feature-card.reveal.visible { transform:translateY(0) rotateY(0); }
 .motion-ready .feature-card.reveal:nth-child(2) { transition-delay:.14s; }
 .motion-ready .feature-card.reveal:nth-child(3) { transition-delay:.28s; }
-.motion-ready .download-card.reveal { transform:translateX(42px) rotate(3deg); }
-.motion-ready .download-card.reveal.visible { transform:rotate(2deg); }
+.motion-ready .download-card.reveal { transform:translateX(42px); }
+.motion-ready .download-card.reveal.visible { transform:none; }
 .motion-ready .download-copy.reveal { transform:translateX(-42px); }
 .motion-ready .download-copy.reveal.visible { transform:none; }
 .ticker:hover .ticker-track { animation-play-state:paused; }
@@ -677,7 +679,7 @@ body.light-mode .download-card { background:#111210; }
   .pixel-sun { width:150px; height:150px; right:-30px; top:130px; }
   .scene-left { left:8%; }
   .scene-right { right:5%; }
-  .download { gap:28px; padding:50px 18px; }
+  .download { grid-template-columns:minmax(0, 1fr); gap:28px; padding:50px 18px; }
   footer { height:90px; padding:0 18px; }
   footer p { display:none; }
 }

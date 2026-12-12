@@ -523,9 +523,16 @@ body.light-mode .button-primary { background:var(--ink); }
 .download-card div { display:flex; flex-direction:column; gap:8px; }
 .download-card span { font:500 9px "DM Mono"; color:#aeb0a5; text-transform:uppercase; }
 .download-card strong { font-size:18px; }
-.button-light { background:var(--acid); color:var(--ink); }
-.button-light:hover { background:white; transform:translateY(-3px); }
-.button-disabled { cursor:not-allowed; opacity:.78; }
+.download-image-button {
+  display:block;
+  width:100%;
+  padding:0;
+  border:0;
+  background:transparent;
+  cursor:not-allowed;
+}
+.download-image-button img { display:block; width:100%; height:auto; }
+.download-image-button:disabled { opacity:.9; }
 
 footer {
   height:110px;

@@ -500,7 +500,7 @@ body.light-mode .button-primary { background:var(--ink); }
 }
 
 .download {
-  background:var(--orange);
+  background:#eb622b;
   min-height:420px;
   padding:86px max(28px, calc((100% - 1184px)/2));
   display:grid;
@@ -528,7 +528,9 @@ body.light-mode .button-primary { background:var(--ink); }
 .download-image-button {
   display:block;
   width:100%;
+  max-width:361px;
   min-width:0;
+  align-self:center;
   padding:0;
   border:0;
   background:transparent;

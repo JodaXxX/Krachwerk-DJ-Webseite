@@ -1,6 +1,23 @@
 const reveals = document.querySelectorAll(".reveal");
 document.documentElement.classList.add("motion-ready");
 
+const scrollProgress = document.querySelector(".scroll-progress");
+let progressFrame = 0;
+
+const updateScrollProgress = () => {
+  if (!scrollProgress || progressFrame) return;
+  progressFrame = requestAnimationFrame(() => {
+    const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = scrollableHeight > 0 ? window.scrollY / scrollableHeight : 0;
+    scrollProgress.style.transform = `scaleX(${Math.min(1, Math.max(0, progress))})`;
+    progressFrame = 0;
+  });
+};
+
+window.addEventListener("scroll", updateScrollProgress, { passive: true });
+window.addEventListener("resize", updateScrollProgress);
+updateScrollProgress();
+
 const themeToggle = document.querySelector(".theme-toggle");
 const themeLabel = themeToggle?.querySelector(".theme-toggle-label");
 

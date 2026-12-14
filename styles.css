@@ -107,12 +107,12 @@ body.light-mode .nav-wrap {
   justify-self: end;
   display:flex;
   align-items:center;
-  gap: 18px;
+  gap: 10px;
   color:var(--text);
   text-decoration:none;
   font-size: 13px;
   font-weight: 800;
-  margin-left: 28px;
+  margin-left: 24px;
 }
 .nav-cta span { font-size: 18px; }
 
@@ -183,7 +183,7 @@ h1, h2 {
   letter-spacing:-2px;
   line-height:.88;
 }
-h1 { font-size: clamp(82px, 8vw, 124px); }
+h1 { font-size: clamp(72px, 6.8vw, 100px); }
 h1 em, h2 em {
   color:var(--orange);
   font-style:normal;
@@ -342,7 +342,7 @@ body.light-mode .button-primary { background:var(--ink); }
 .meter { height:95px; display:flex; align-items:end; gap:3px; }
 .meter i { width:6px; background:var(--acid); display:block; animation:meter .7s ease-in-out infinite alternate; }
 .meter i:nth-child(1),.meter i:nth-child(6){height:35%;}.meter i:nth-child(2){height:55%;}.meter i:nth-child(3){height:80%;}.meter i:nth-child(4){height:65%;}.meter i:nth-child(5){height:90%;}
-@keyframes meter { to { transform:scaleY(.35); filter:hue-rotate(30deg); } }
+@keyframes meter { to { transform:scaleY(.35); } }
 .crossfader { width:55px; height:5px; background:#55574f; position:relative; }
 .crossfader span { position:absolute; width:11px; height:18px; background:#d6d6ce; top:-7px; left:20px; }
 
@@ -623,6 +623,14 @@ footer .brand { color:#fff; }
 
 @media (max-width: 560px) {
   .noise { display:none; }
+  .ticker { transform:none; }
+  .deck-glow,
+  .wave i,
+  .meter i,
+  .tag-live i,
+  .icon-waves i,
+  .gallery-panel::after { animation:none; }
+  .gallery-panel::after { mix-blend-mode:normal; opacity:.35; }
   .nav-wrap { height:96px; }
   .nav {
     padding:0 18px;
@@ -640,11 +648,17 @@ footer .brand { color:#fff; }
     gap:clamp(20px, 7vw, 32px);
   }
   .nav-links a { font-size:11px; }
-  .nav-cta { font-size:0; margin-left:8px; }
-  .nav-cta span { font-size:20px; }
+  .nav-cta { gap:6px; font-size:10px; margin-left:6px; }
+  .nav-cta span { font-size:14px; }
   .theme-toggle { margin-left:8px; padding:0 6px; }
   .theme-toggle-label { display:none; }
   .hero { min-height:0; padding:32px 18px 16px; }
+  .motion-ready .hero-copy.reveal,
+  .motion-ready .download-copy.reveal,
+  .motion-ready .download-card.reveal { transform:translateY(20px); }
+  .motion-ready .hero-copy.reveal.visible,
+  .motion-ready .download-copy.reveal.visible,
+  .motion-ready .download-card.reveal.visible { transform:none; }
   h1 { font-size:clamp(48px, 15.5vw, 62px); letter-spacing:-1px; }
   .intro { max-width:330px; margin:22px 0 20px; font-size:14px; }
   .hero-actions { gap:16px; }
@@ -660,14 +674,14 @@ footer .brand { color:#fff; }
     margin-top:40px;
   }
   .tag-bass { right:0; }
-  .motion-ready .hero-visual.reveal { transform:translateX(24px) scale(var(--mobile-visual-scale)) rotateY(-6deg); }
+  .motion-ready .hero-visual.reveal { transform:translateY(16px) scale(var(--mobile-visual-scale)); }
   .motion-ready .hero-visual.reveal.visible { transform:scale(var(--mobile-visual-scale)); }
   .ticker { height:58px; }
   .ticker-track { font-size:20px; }
   .features { padding:50px 18px 42px; }
   .section-heading { display:block; margin-bottom:22px; }
   .section-heading .eyebrow { margin-bottom:18px; font-size:9px; letter-spacing:1.2px; }
-  .section-heading h2, .download h2 { font-size:52px; }
+  .section-heading h2, .download h2 { font-size:clamp(42px, 13vw, 52px); }
   .feature-card {
     display:grid;
     grid-template-columns:64px minmax(0, 1fr);
@@ -696,7 +710,7 @@ footer .brand { color:#fff; }
   .gallery-panel { height:300px; }
   .gallery-copy { left:22px; right:22px; top:24px; }
   .gallery-copy .eyebrow { margin-bottom:12px; font-size:8px; letter-spacing:1px; }
-  .gallery-copy .rave-title { gap:8px; font-size:clamp(34px, 11vw, 42px); letter-spacing:-2px; }
+  .gallery-copy .rave-title { gap:6px; font-size:clamp(32px, 10.5vw, 42px); letter-spacing:-2px; }
   .gallery-subtitle { max-width:270px; margin-top:9px; font-size:11px; }
   .rave-steps { right:22px; bottom:14px; left:22px; gap:6px; }
   .rave-step { padding:9px 7px; gap:5px; }

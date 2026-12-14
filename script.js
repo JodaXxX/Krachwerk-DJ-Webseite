@@ -39,7 +39,6 @@ themeToggle?.addEventListener("click", () => {
 });
 
 const revealThreshold = 0.18;
-const intersectingReveals = new Set();
 let scrollDirection = "down";
 let previousScrollY = window.scrollY;
 let directionFrame = 0;
@@ -52,9 +51,6 @@ const updateRevealDirection = () => {
     if (Math.abs(scrollDelta) >= 3) {
       scrollDirection = scrollDelta > 0 ? "down" : "up";
       previousScrollY = currentScrollY;
-      intersectingReveals.forEach((element) => {
-        element.classList.toggle("visible", scrollDirection === "down");
-      });
     }
     directionFrame = 0;
   });
@@ -66,10 +62,8 @@ const observer = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
     const isVisible = entry.isIntersecting && entry.intersectionRatio >= revealThreshold;
     if (isVisible) {
-      intersectingReveals.add(entry.target);
-      entry.target.classList.toggle("visible", scrollDirection === "down");
+      if (scrollDirection === "down") entry.target.classList.add("visible");
     } else {
-      intersectingReveals.delete(entry.target);
       entry.target.classList.remove("visible");
     }
   });

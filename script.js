@@ -1,5 +1,7 @@
-const reveals = document.querySelectorAll(".reveal");
+const heroCopy = document.querySelector(".hero-copy.reveal");
+const reveals = document.querySelectorAll(".reveal:not(.hero-copy)");
 document.documentElement.classList.add("motion-ready");
+heroCopy?.classList.add("visible");
 
 const scrollProgress = document.querySelector(".scroll-progress");
 let progressFrame = 0;

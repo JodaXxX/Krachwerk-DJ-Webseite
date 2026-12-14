@@ -38,14 +38,13 @@ themeToggle?.addEventListener("click", () => {
   );
 });
 
+const revealThreshold = 0.18;
 const observer = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add("visible");
-      observer.unobserve(entry.target);
-    }
+    const isVisible = entry.isIntersecting && entry.intersectionRatio >= revealThreshold;
+    entry.target.classList.toggle("visible", isVisible);
   });
-}, { threshold: 0.18, rootMargin: "0px 0px -8% 0px" });
+}, { threshold: revealThreshold, rootMargin: "0px 0px -8% 0px" });
 
 reveals.forEach((element) => observer.observe(element));
 

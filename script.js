@@ -39,10 +39,39 @@ themeToggle?.addEventListener("click", () => {
 });
 
 const revealThreshold = 0.18;
+const intersectingReveals = new Set();
+let scrollDirection = "down";
+let previousScrollY = window.scrollY;
+let directionFrame = 0;
+
+const updateRevealDirection = () => {
+  if (directionFrame) return;
+  directionFrame = requestAnimationFrame(() => {
+    const currentScrollY = window.scrollY;
+    const scrollDelta = currentScrollY - previousScrollY;
+    if (Math.abs(scrollDelta) >= 3) {
+      scrollDirection = scrollDelta > 0 ? "down" : "up";
+      previousScrollY = currentScrollY;
+      intersectingReveals.forEach((element) => {
+        element.classList.toggle("visible", scrollDirection === "down");
+      });
+    }
+    directionFrame = 0;
+  });
+};
+
+window.addEventListener("scroll", updateRevealDirection, { passive: true });
+
 const observer = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
     const isVisible = entry.isIntersecting && entry.intersectionRatio >= revealThreshold;
-    entry.target.classList.toggle("visible", isVisible);
+    if (isVisible) {
+      intersectingReveals.add(entry.target);
+      entry.target.classList.toggle("visible", scrollDirection === "down");
+    } else {
+      intersectingReveals.delete(entry.target);
+      entry.target.classList.remove("visible");
+    }
   });
 }, { threshold: revealThreshold, rootMargin: "0px 0px -8% 0px" });
 

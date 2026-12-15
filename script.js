@@ -1,7 +1,9 @@
 const heroCopy = document.querySelector(".hero-copy.reveal");
-const reveals = document.querySelectorAll(".reveal:not(.hero-copy)");
+const heroVisual = document.querySelector(".hero-visual.reveal");
+const reveals = document.querySelectorAll(".reveal:not(.hero-copy):not(.hero-visual)");
 document.documentElement.classList.add("motion-ready");
 heroCopy?.classList.add("visible");
+heroVisual?.classList.add("visible");
 
 const scrollProgress = document.querySelector(".scroll-progress");
 let progressFrame = 0;
@@ -60,13 +62,25 @@ const updateRevealDirection = () => {
 
 window.addEventListener("scroll", updateRevealDirection, { passive: true });
 
+const hideTimers = new WeakMap();
 const observer = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
     const isVisible = entry.isIntersecting && entry.intersectionRatio >= revealThreshold;
     if (isVisible) {
+      const pendingHide = hideTimers.get(entry.target);
+      if (pendingHide) {
+        window.clearTimeout(pendingHide);
+        hideTimers.delete(entry.target);
+      }
       if (scrollDirection === "down") entry.target.classList.add("visible");
     } else {
-      entry.target.classList.remove("visible");
+      const pendingHide = hideTimers.get(entry.target);
+      if (pendingHide) return;
+      const hideTimer = window.setTimeout(() => {
+        entry.target.classList.remove("visible");
+        hideTimers.delete(entry.target);
+      }, 700);
+      hideTimers.set(entry.target, hideTimer);
     }
   });
 }, { threshold: revealThreshold, rootMargin: "0px 0px -8% 0px" });

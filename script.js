@@ -43,44 +43,12 @@ themeToggle?.addEventListener("click", () => {
 });
 
 const revealThreshold = 0.18;
-let scrollDirection = "down";
-let previousScrollY = window.scrollY;
-let directionFrame = 0;
-
-const updateRevealDirection = () => {
-  if (directionFrame) return;
-  directionFrame = requestAnimationFrame(() => {
-    const currentScrollY = window.scrollY;
-    const scrollDelta = currentScrollY - previousScrollY;
-    if (Math.abs(scrollDelta) >= 3) {
-      scrollDirection = scrollDelta > 0 ? "down" : "up";
-      previousScrollY = currentScrollY;
-    }
-    directionFrame = 0;
-  });
-};
-
-window.addEventListener("scroll", updateRevealDirection, { passive: true });
-
-const hideTimers = new WeakMap();
 const observer = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
     const isVisible = entry.isIntersecting && entry.intersectionRatio >= revealThreshold;
     if (isVisible) {
-      const pendingHide = hideTimers.get(entry.target);
-      if (pendingHide) {
-        window.clearTimeout(pendingHide);
-        hideTimers.delete(entry.target);
-      }
-      if (scrollDirection === "down") entry.target.classList.add("visible");
-    } else {
-      const pendingHide = hideTimers.get(entry.target);
-      if (pendingHide) return;
-      const hideTimer = window.setTimeout(() => {
-        entry.target.classList.remove("visible");
-        hideTimers.delete(entry.target);
-      }, 700);
-      hideTimers.set(entry.target, hideTimer);
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
     }
   });
 }, { threshold: revealThreshold, rootMargin: "0px 0px -8% 0px" });

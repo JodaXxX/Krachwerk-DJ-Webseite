@@ -23,23 +23,8 @@ window.addEventListener("resize", updateScrollProgress);
 updateScrollProgress();
 
 const themeToggle = document.querySelector(".theme-toggle");
-const themeLabel = themeToggle?.querySelector(".theme-toggle-label");
-
-const savedTheme = localStorage.getItem("krachwerk-theme");
-if (savedTheme === "light") {
-  document.body.classList.add("light-mode");
-  if (themeLabel) themeLabel.textContent = "Light";
-  themeToggle?.setAttribute("aria-label", "Darkmodus einschalten");
-}
-
 themeToggle?.addEventListener("click", () => {
-  const isLight = document.body.classList.toggle("light-mode");
-  localStorage.setItem("krachwerk-theme", isLight ? "light" : "dark");
-  if (themeLabel) themeLabel.textContent = isLight ? "Light" : "Dark";
-  themeToggle.setAttribute(
-    "aria-label",
-    isLight ? "Darkmodus einschalten" : "Hellmodus einschalten"
-  );
+  window.alert("Ha ha, wer bist du? Das gibt es nicht.");
 });
 
 const revealThreshold = 0.18;

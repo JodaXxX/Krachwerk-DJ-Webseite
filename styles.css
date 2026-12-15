@@ -651,7 +651,7 @@ footer .brand { color:#fff; }
   .nav-cta { gap:6px; font-size:10px; margin-left:6px; }
   .nav-cta span { font-size:14px; }
   .theme-toggle { margin-left:8px; padding:0 6px; }
-  .theme-toggle-label { display:none; }
+  .theme-toggle-label { display:inline; }
   .hero { min-height:0; padding:32px 18px 16px; }
   .motion-ready .hero-copy.reveal,
   .motion-ready .download-copy.reveal,

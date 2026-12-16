@@ -23,8 +23,9 @@ window.addEventListener("resize", updateScrollProgress);
 updateScrollProgress();
 
 const themeToggle = document.querySelector(".theme-toggle");
+const modeMessage = document.querySelector(".mode-message");
 themeToggle?.addEventListener("click", () => {
-  window.alert("Ha ha, wer bist du? Das gibt es nicht.");
+  if (modeMessage) modeMessage.hidden = false;
 });
 
 const revealThreshold = 0.18;

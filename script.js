@@ -46,6 +46,8 @@ if (mixConsole) {
   const playButtons = [...mixConsole.querySelectorAll(".mix-play")];
   const platters = [...mixConsole.querySelectorAll(".mix-platter")];
   const volumeSliders = [...mixConsole.querySelectorAll(".deck-volume")];
+  const trackInputs = [...mixConsole.querySelectorAll(".track-file")];
+  const trackNames = [...mixConsole.querySelectorAll(".track-name")];
   const crossfader = mixConsole.querySelector(".crossfader-input");
   const mixStatus = document.querySelector(".mix-status");
   const patterns = [
@@ -53,6 +55,9 @@ if (mixConsole) {
     { bpm: 128, kick: [0, 6, 8, 14], snare: [4, 12], hat: [2, 4, 6, 10, 12, 14] }
   ];
   const deckPlaying = [false, false];
+  const deckAudio = [new Audio(), new Audio()];
+  const deckTrackSources = [null, null];
+  const deckTrackUrls = [null, null];
   let audioContext;
   let noiseBuffer;
   let deckGains;
@@ -116,7 +121,7 @@ if (mixConsole) {
     scheduler = window.setInterval(() => {
       const horizon = audioContext.currentTime + 0.1;
       deckPlaying.forEach((isPlaying, deckIndex) => {
-        if (!isPlaying) return;
+        if (!isPlaying || deckTrackUrls[deckIndex]) return;
         const pattern = patterns[deckIndex];
         const stepDuration = 60 / pattern.bpm / 4;
         while (nextStepTimes[deckIndex] < horizon) {
@@ -125,7 +130,7 @@ if (mixConsole) {
           nextStepTimes[deckIndex] += stepDuration;
         }
       });
-      if (!deckPlaying.some(Boolean)) {
+      if (!deckPlaying.some((isPlaying, index) => isPlaying && !deckTrackUrls[index])) {
         window.clearInterval(scheduler);
         scheduler = undefined;
       }
@@ -134,6 +139,7 @@ if (mixConsole) {
 
   const setDeckPlaying = (deckIndex, isPlaying) => {
     deckPlaying[deckIndex] = isPlaying;
+    if (!isPlaying) deckAudio[deckIndex].pause();
     mixConsole.classList.toggle("is-playing", deckPlaying.some(Boolean));
     const buttonText = isPlaying ? "Ⅱ PAUSE" : "▶ START";
     playButtons[deckIndex].textContent = buttonText;
@@ -147,6 +153,26 @@ if (mixConsole) {
       : `Deck ${deckIndex === 0 ? "A" : "B"} pausiert.`;
   };
 
+  const ensureAudioGraph = () => {
+    if (audioContext) return;
+    const AudioContextConstructor = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContextConstructor) throw new Error("Web Audio wird von diesem Browser nicht unterstützt.");
+    audioContext = new AudioContextConstructor();
+    noiseBuffer = createNoiseBuffer();
+    deckGains = [0, 1].map(() => {
+      const gain = audioContext.createGain();
+      gain.connect(audioContext.destination);
+      return gain;
+    });
+    updateMixerGains();
+  };
+
+  const connectAudioTrack = (deckIndex) => {
+    if (!deckTrackUrls[deckIndex] || deckTrackSources[deckIndex]) return;
+    deckTrackSources[deckIndex] = audioContext.createMediaElementSource(deckAudio[deckIndex]);
+    deckTrackSources[deckIndex].connect(deckGains[deckIndex]);
+  };
+
   const toggleDeck = async (deckIndex) => {
     if (deckPlaying[deckIndex]) {
       setDeckPlaying(deckIndex, false);
@@ -154,27 +180,43 @@ if (mixConsole) {
     }
 
     try {
-      if (!audioContext) {
-        const AudioContextConstructor = window.AudioContext || window.webkitAudioContext;
-        if (!AudioContextConstructor) throw new Error("Web Audio wird von diesem Browser nicht unterstützt.");
-        audioContext = new AudioContextConstructor();
-        noiseBuffer = createNoiseBuffer();
-        deckGains = [0, 1].map(() => {
-          const gain = audioContext.createGain();
-          gain.connect(audioContext.destination);
-          return gain;
-        });
-        updateMixerGains();
-      }
+      ensureAudioGraph();
+      connectAudioTrack(deckIndex);
       await audioContext.resume();
-      nextStepTimes[deckIndex] = audioContext.currentTime + 0.04;
+      if (deckTrackUrls[deckIndex]) {
+        await deckAudio[deckIndex].play();
+      } else {
+        nextStepTimes[deckIndex] = audioContext.currentTime + 0.04;
+      }
       setDeckPlaying(deckIndex, true);
-      startScheduler();
+      if (!deckTrackUrls[deckIndex]) startScheduler();
     } catch (error) {
       mixStatus.textContent = `Audio konnte nicht gestartet werden: ${error.message}`;
       console.error("DJ-Mixer Audio konnte nicht gestartet werden.", error);
     }
   };
+
+  trackInputs.forEach((input, deckIndex) => {
+    input.addEventListener("change", () => {
+      const file = input.files?.[0];
+      if (!file) return;
+      if (deckPlaying[deckIndex]) setDeckPlaying(deckIndex, false);
+      if (deckTrackUrls[deckIndex]) URL.revokeObjectURL(deckTrackUrls[deckIndex]);
+      deckTrackUrls[deckIndex] = URL.createObjectURL(file);
+      deckAudio[deckIndex].src = deckTrackUrls[deckIndex];
+      deckAudio[deckIndex].load();
+      trackNames[deckIndex].textContent = file.name;
+      mixStatus.textContent = `${file.name} auf Deck ${deckIndex === 0 ? "A" : "B"} geladen.`;
+      if (audioContext) {
+        try {
+          connectAudioTrack(deckIndex);
+        } catch (error) {
+          mixStatus.textContent = `Track konnte nicht verbunden werden: ${error.message}`;
+          console.error("DJ-Mixer Track konnte nicht verbunden werden.", error);
+        }
+      }
+    });
+  });
 
   playButtons.forEach((button, index) => button.addEventListener("click", () => toggleDeck(index)));
   platters.forEach((platter, index) => platter.addEventListener("click", () => toggleDeck(index)));
